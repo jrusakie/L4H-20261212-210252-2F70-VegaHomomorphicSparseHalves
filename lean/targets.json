@@ -24,6 +24,30 @@
           "value": "使可同态映到 Vega 图的图的稀疏半集成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "For each graph admitting a homomorphism to any Vega graph, does a set of half its vertices rounded down induce at most one fiftieth of the square of its order in edges?",
+          "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. The range is restricted to retained vertices of an index-at-least-two Vega graph. The map only needs to preserve adjacency.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-9ac2-JckOAP-EQR7zgQlERbAoOBFTuZMSoVny0sXQlo",
+          "scope": "The map only preserves adjacency, so its source can have empty inverse images and missing edges across classes.",
+          "source_statement": "Read the quoted clause in Section 6, page 12, Vega-homomorphic sparse halves of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. The range is restricted to retained vertices of an index-at-least-two Vega graph. The map only needs to preserve adjacency.",
+        "evidence": {
+          "audit_sha256": "ffbfeed926581d4e2518b8b162f898b958a8e62c571829c85de67f54ce5efa80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1e0ac3c976ace3055ea37f1dd867e5f53cfe0561228b45c95bbb7a99f261ab8"
+        },
+        "nonvacuity": "A one-vertex edgeless graph maps to the retained first center of the index-two full base.",
+        "preparer": "site-publication-e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
+        "reviewer": "site-review-9ac2-JckOAP-EQR7zgQlERbAoOBFTuZMSoVny0sXQlo",
+        "source_sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059",
+        "target_digest": "36916e2fac4475dbb415b829b662d9f84560624704b508fe3a9c823d0ca9e6b7"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
         "sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36916e2fac4475dbb415b829b662d9f84560624704b508fe3a9c823d0ca9e6b7"
     }
   }
