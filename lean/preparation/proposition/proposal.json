@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "does every graph homomorphic to a Vega graph contain a sparse half?",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i),\n      (∀ u, VegaAllowed dY dR (f u)) →\n      (∀ u v, G.Adj u v → VegaAdj dY dR (f u) (f v)) →\n      HasSparseHalf G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
+  "reading": {
+    "en": {
+      "contribution": "The map only preserves adjacency, so its source can have empty inverse images and missing edges across classes.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "The map only preserves adjacency, so its source can have empty inverse images and missing edges across classes.",
+      "statement": "For each graph admitting a homomorphism to any Vega graph, does a set of half its vertices rounded down induce at most one fiftieth of the square of its order in edges?",
+      "title": "Sparse halves in graphs homomorphic to Vega graphs"
+    },
+    "zh": {
+      "contribution": "形式化可同态映到 Vega 图的图的稀疏半集的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验可同态映到 Vega 图的图的稀疏半集。",
+      "statement": "对每个可同态映到任一 Vega 图的图，是否有一个顶点数为总数一半向下取整的集合，诱导边数至多为总顶点数平方的五十分之一？",
+      "title": "可同态映到 Vega 图的图的稀疏半集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "For each graph admitting a homomorphism to any Vega graph, does a set of half its vertices rounded down induce at most one fiftieth of the square of its order in edges?",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. The range is restricted to retained vertices of an index-at-least-two Vega graph. The map only needs to preserve adjacency.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-9ac2-JckOAP-EQR7zgQlERbAoOBFTuZMSoVny0sXQlo",
+      "scope": "The map only preserves adjacency, so its source can have empty inverse images and missing edges across classes.",
+      "source_statement": "Read the quoted clause in Section 6, page 12, Vega-homomorphic sparse halves of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. The range is restricted to retained vertices of an index-at-least-two Vega graph. The map only needs to preserve adjacency.",
+    "nonvacuity": "A one-vertex edgeless graph maps to the retained first center of the index-two full base.",
+    "preparer": "site-publication-e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
+    "reviewer": "site-review-9ac2-JckOAP-EQR7zgQlERbAoOBFTuZMSoVny0sXQlo",
+    "source_sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059",
+    "target_digest": "36916e2fac4475dbb415b829b662d9f84560624704b508fe3a9c823d0ca9e6b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 6, page 12, Vega-homomorphic sparse halves",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
+    "sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059"
+  },
+  "source_digest": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059",
+  "sources": {
+    "README.md": {
+      "sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef HasSparseHalf {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ S : Finset (Fin n), S.card = n / 2 ∧\n    50 * (G.induce (↑S : Set (Fin n))).edgeSet.ncard ≤ n ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i),\n      (∀ u, VegaAllowed dY dR (f u)) →\n      (∀ u v, G.Adj u v → VegaAdj dY dR (f u) (f v)) →\n      HasSparseHalf G\n",
+    "state": "preparing",
+    "target_digest": "36916e2fac4475dbb415b829b662d9f84560624704b508fe3a9c823d0ca9e6b7"
+  },
+  "target_id": "proposition"
+}

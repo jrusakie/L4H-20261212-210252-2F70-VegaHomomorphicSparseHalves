@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph admits the empty map. A map may omit any retained class. Both features agree with homomorphism.",
+      "clause": "source-claim",
+      "conclusion": "Each graph admitting such a map has a half of the required cardinality and induced edge bound.",
+      "definitions": "A homomorphism preserves edges and has its image in allowed base vertices. The target has no condition on nonedges.",
+      "dependencies": "The prior Andrásfai theorem concerns a different family. Theorem one point two here proves a restricted blow-up case with a degree threshold.",
+      "hypotheses": "No degree, surjectivity or exact blow-up condition is included. The target asks the full question in section six.",
+      "nonvacuity": "An exact Vega blow-up supplies one kind of homomorphism. Deleting edges can give maps that are not blow-up representations.",
+      "quantifiers": "Every finite graph, every Vega index of at least two, every deletion choice and every proposed homomorphism are quantified.",
+      "scope_and_credit": "The statement represents the broader Vega-homomorphism question in section six and implies the narrower blow-up question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1e0ac3c976ace3055ea37f1dd867e5f53cfe0561228b45c95bbb7a99f261ab8",
+  "repository": "lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves",
+  "reviewer_operation": "site-review-9ac2-JckOAP-EQR7zgQlERbAoOBFTuZMSoVny0sXQlo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. Each graph admitting such a map has a half of the required cardinality and induced edge bound. The statement represents the broader Vega-homomorphism question in section six and implies the narrower blow-up question. The source location is Section 6, page 12, Vega-homomorphic sparse halves. No degree, surjectivity or exact blow-up condition is included. The target asks the full question in section six.",
+  "source_digest": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059",
+  "target_id": "proposition"
+}
