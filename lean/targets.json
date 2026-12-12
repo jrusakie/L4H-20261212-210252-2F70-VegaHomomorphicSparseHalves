@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each graph admitting a homomorphism to any Vega graph, does a set of half its vertices rounded down induce at most one fiftieth of the square of its order in edges?",
+          "title": "Sparse halves in graphs homomorphic to Vega graphs",
+          "value": "The map only preserves adjacency, so its source can have empty inverse images and missing edges across classes."
+        },
+        "zh": {
+          "statement": "对每个可同态映到任一 Vega 图的图，是否有一个顶点数为总数一半向下取整的集合，诱导边数至多为总顶点数平方的五十分之一？",
+          "title": "可同态映到 Vega 图的图的稀疏半集",
+          "value": "使可同态映到 Vega 图的图的稀疏半集成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 6, page 12, Vega-homomorphic sparse halves",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "e3880ad3b27a5f7f3a52bcab72ad93dcbbc34b20",
+        "sha256": "f778d8c4dc956acb59bb725f450e481c06661254e000ad1d27b83a307535a059"
+      },
+      "state": "preparing",
+      "target_digest": "36916e2fac4475dbb415b829b662d9f84560624704b508fe3a9c823d0ca9e6b7"
+    }
+  }
 }
