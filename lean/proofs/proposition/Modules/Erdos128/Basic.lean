@@ -1,3 +1,4 @@
+import Erdos128.Vega.Check
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset

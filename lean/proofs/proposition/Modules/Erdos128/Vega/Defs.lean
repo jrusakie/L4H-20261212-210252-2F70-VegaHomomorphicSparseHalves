@@ -1,3 +1,4 @@
+import Erdos128.Vega.Sequence
 import Erdos128.Basic
 import Mathlib.Data.ZMod.Basic
 

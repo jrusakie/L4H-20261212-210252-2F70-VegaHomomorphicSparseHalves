@@ -1,3 +1,4 @@
+import Erdos128.Vega.Finite
 import Target
 import Erdos128.Vega.Line
 import Erdos128.Rounding

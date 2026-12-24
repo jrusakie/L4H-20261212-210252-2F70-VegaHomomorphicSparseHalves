@@ -1,3 +1,4 @@
+import Erdos128.Vega.Cut
 import Erdos128.Vega.Check
 import Erdos128.Vega.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

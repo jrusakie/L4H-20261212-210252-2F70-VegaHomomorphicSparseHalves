@@ -1,3 +1,4 @@
+import Erdos128.Vega.Line
 import Erdos128.Independent
 import Erdos128.Vega.Interface
 
